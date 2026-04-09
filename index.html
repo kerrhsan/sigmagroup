@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>СтройРиэлт — строительство и недвижимость</title>
+  <!-- Font Awesome для иконок (опционально, для красоты) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    /* === ОБЩИЕ СТИЛИ === */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+    }
+
+    body {
+      background: #f4f7fb;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .site-card {
+      max-width: 1200px;
+      width: 100%;
+      background: white;
+      border-radius: 32px;
+      box-shadow: 0 20px 40px rgba(0, 20, 40, 0.12);
+      overflow: hidden;
+      transition: all 0.2s;
+    }
+
+    /* === ШАПКА === */
+    .header {
+      background: linear-gradient(145deg, #0b2e4e 0%, #123b5e 100%);
+      color: white;
+      padding: 28px 36px;
+    }
+
+    .header h1 {
+      font-weight: 600;
+      font-size: 2.4rem;
+      letter-spacing: -0.5px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .header h1 i {
+      color: #e6b567;
+      font-size: 2.2rem;
+    }
+
+    .header p {
+      font-size: 1.1rem;
+      opacity: 0.85;
+      margin-top: 8px;
+      font-weight: 300;
+    }
+
+    /* === ПАНЕЛЬ ВКЛАДОК === */
+    .tabs-nav {
+      display: flex;
+      background: #ffffff;
+      border-bottom: 2px solid #e9ecf2;
+      padding: 0 24px;
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: none;
+      padding: 18px 32px;
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #3a546d;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 4px solid transparent;
+      transition: all 0.2s ease;
+      margin-bottom: -2px; /* чтобы перекрыть border родителя */
+    }
+
+    .tab-btn i {
+      font-size: 1.3rem;
+      color: #5f7d9c;
+    }
+
+    .tab-btn:hover {
+      background: #f0f5fa;
+      color: #0b2e4e;
+    }
+
+    .tab-btn.active {
+      color: #0b2e4e;
+      border-bottom: 4px solid #e6b567;
+    }
+
+    .tab-btn.active i {
+      color: #b88b3e;
+    }
+
+    /* === КОНТЕНТ ВКЛАДОК === */
+    .tab-content {
+      padding: 40px 36px;
+      background: white;
+    }
+
+    .tab-pane {
+      display: none;
+      animation: fade 0.25s ease;
+    }
+
+    .tab-pane.active {
+      display: block;
+    }
+
+    @keyframes fade {
+      from { opacity: 0.5; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* === КАРТОЧКИ / СЕТКИ === */
+    .grid-2col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+    }
+
+    .service-card {
+      background: #fafcff;
+      border-radius: 24px;
+      padding: 24px;
+      border: 1px solid #eef2f7;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.02);
+    }
+
+    .service-card i {
+      font-size: 2.8rem;
+      color: #0b2e4e;
+      margin-bottom: 16px;
+    }
+
+    .service-card h3 {
+      font-size: 1.6rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+      color: #1a3b4e;
+    }
+
+    .service-card p {
+      color: #2e475c;
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+
+    .badge {
+      background: #e6b56720;
+      color: #7a5d2c;
+      font-weight: 500;
+      padding: 6px 14px;
+      border-radius: 40px;
+      font-size: 0.9rem;
+      display: inline-block;
+    }
+
+    .property-list {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .property-item {
+      display: flex;
+      align-items: center;
+      background: #fafcff;
+      border-radius: 20px;
+      padding: 18px 24px;
+      border: 1px solid #e6ecf3;
+      transition: transform 0.1s;
+    }
+
+    .property-item:hover {
+      background: #ffffff;
+      box-shadow: 0 10px 20px rgba(0, 20, 40, 0.06);
+      border-color: #cddae6;
+    }
+
+    .property-icon {
+      width: 56px;
+      height: 56px;
+      background: #0b2e4e10;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-right: 20px;
+      color: #0b2e4e;
+      font-size: 28px;
+    }
+
+    .property-info h4 {
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: #0f344d;
+    }
+
+    .property-info p {
+      color: #4e6f89;
+      margin-top: 4px;
+    }
+
+    .price {
+      margin-left: auto;
+      font-weight: 700;
+      font-size: 1.3rem;
+      color: #1f5130;
+      background: #e2f0e6;
+      padding: 6px 18px;
+      border-radius: 40px;
+    }
+
+    .contact-block {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .contact-row {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 1.3rem;
+      background: #f6faff;
+      padding: 20px 28px;
+      border-radius: 40px;
+    }
+
+    .contact-row i {
+      width: 42px;
+      color: #e6b567;
+      font-size: 2rem;
+    }
+
+    .contact-row span {
+      font-weight: 500;
+      color: #0b2e4e;
+    }
+
+    .map-placeholder {
+      background: #d9e2ec;
+      height: 200px;
+      border-radius: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #2c5778;
+      font-weight: 500;
+      border: 1px dashed #7f9eb5;
+    }
+
+    /* === ПОДВАЛ === */
+    .footer {
+      background: #eef3f8;
+      padding: 20px 36px;
+      text-align: center;
+      color: #3d5f7a;
+      font-size: 0.95rem;
+      border-top: 1px solid #d7e1ea;
+    }
+
+  </style>
+</head>
+<body>
+
+<div class="site-card">
+  <!-- Шапка -->
+  <div class="header">
+    <h1>
+      <i class="fas fa-hard-hat"></i> 
+      СИГМА ГРУПП
+      <span style="font-size: 1rem; background: #e6b56730; padding: 5px 16px; border-radius: 40px; margin-left: 16px;">строим · продаём</span>
+    </h1>
+    <p>Строительство под ключ и риэлторские услуги — надёжно, прозрачно, с гарантией.</p>
+  </div>
+
+  <!-- Вкладки -->
+  <div class="tabs-nav">
+    <button class="tab-btn active" data-tab="tab1">
+      <i class="fas fa-building"></i> Строительство
+    </button>
+    <button class="tab-btn" data-tab="tab2">
+      <i class="fas fa-home"></i> Недвижимость
+    </button>
+    <button class="tab-btn" data-tab="tab3">
+      <i class="fas fa-phone-alt"></i> Контакты
+    </button>
+  </div>
+
+  <!-- Контент вкладок -->
+  <div class="tab-content">
+    <!-- Вкладка 1: Строительство -->
+    <div class="tab-pane active" id="tab1">
+      <div class="grid-2col">
+        <div class="service-card">
+          <i class="fas fa-drafting-compass"></i>
+          <h3>Проектирование и стройка</h3>
+          <p>Разработка архитектурных решений, инженерных сетей, дизайн-проектов. Строим коттеджи, таунхаусы, коммерческие объекты с соблюдением сроков.</p>
+          <span class="badge"><i class="far fa-clock"></i> от 45 дней</span>
+        </div>
+        <div class="service-card">
+          <i class="fas fa-tools"></i>
+          <h3>Ремонт и отделка</h3>
+          <p>Капитальный ремонт, чистовая и черновая отделка, установка сантехники и электрики. Работаем с премиальными материалами.</p>
+          <span class="badge"><i class="fas fa-ruler-combined"></i> гарантия 2 года</span>
+        </div>
+        <div class="service-card">
+          <i class="fas fa-city"></i>
+          <h3>Генподряд</h3>
+          <p>Полный цикл строительства «под ключ»: от котлована до ввода в эксплуатацию. Контроль на всех этапах, прозрачная смета.</p>
+          <span class="badge"><i class="fas fa-chart-line"></i> экономия до 15%</span>
+        </div>
+        <div class="service-card">
+          <i class="fas fa-clipboard-check"></i>
+          <h3>Технический надзор</h3>
+          <p>Независимый контроль качества строительства, проверка смет, сопровождение сделок с недостроем.</p>
+          <span class="badge"><i class="fas fa-user-check"></i> эксперты 10+ лет</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Вкладка 2: Недвижимость (Риэлторство) -->
+    <div class="tab-pane" id="tab2">
+      <h2 style="margin-bottom: 24px; font-weight: 500; color: #1d3f58;"><i class="fas fa-key" style="margin-right: 14px; color:#e6b567;"></i>Актуальные предложения</h2>
+      <div class="property-list">
+        <div class="property-item">
+          <div class="property-icon"><i class="fas fa-house-chimney"></i></div>
+          <div class="property-info">
+            <h4>Коттедж 280 м², пос. «Сосновый бор»</h4>
+            <p>4 спальни, камин, участок 10 соток, готов к въезду</p>
+          </div>
+          <div class="price">24 500 000 ₽</div>
+        </div>
+        <div class="property-item">
+          <div class="property-icon"><i class="fas fa-building"></i></div>
+          <div class="property-info">
+            <h4>Таунхаус 145 м², ЖК «Речной»</h4>
+            <p>3 этажа, терраса, два парковочных места, чистая отделка</p>
+          </div>
+          <div class="price">13 200 000 ₽</div>
+        </div>
+        <div class="property-item">
+          <div class="property-icon"><i class="fas fa-tree"></i></div>
+          <div class="property-info">
+            <h4>Участок 15 соток, ИЖС, д. Берёзки</h4>
+            <p>Газ, электричество по границе, асфальтированный подъезд</p>
+          </div>
+          <div class="price">3 890 000 ₽</div>
+        </div>
+        <div class="property-item">
+          <div class="property-icon"><i class="fas fa-store"></i></div>
+          <div class="property-info">
+            <h4>Коммерческое помещение 120 м²</h4>
+            <p>Центральный район, первая линия, высокий трафик</p>
+          </div>
+          <div class="price">18 900 000 ₽</div>
+        </div>
+      </div>
+      <p style="margin-top: 28px; background: #f2f0e6; padding: 14px 22px; border-radius: 40px; color: #2d4e2d;">
+        <i class="fas fa-handshake" style="margin-right: 12px;"></i>Бесплатная консультация риэлтора и полное юридическое сопровождение.
+      </p>
+    </div>
+
+    <!-- Вкладка 3: Контакты -->
+    <div class="tab-pane" id="tab3">
+      <div style="max-width: 700px;">
+        <h2 style="margin-bottom: 28px; color: #1d3f58;"><i class="fas fa-address-card" style="margin-right: 16px;"></i>Свяжитесь с нами</h2>
+        <div class="contact-block">
+          <div class="contact-row">
+            <i class="fas fa-map-pin"></i>
+            <span>г. Уфа 450073, ул. Натальи Ковшовой, д 10, пом.42</span>
+          </div>
+          <div class="contact-row">
+            <i class="fas fa-phone-volume"></i>
+            <span>8 917 360 22 33</span>
+          </div>
+          <div class="contact-row">
+            <i class="fas fa-envelope"></i>
+            <span>sigmagroup@stroyrielt.ru</span>
+          </div>
+          <div class="contact-row">
+            <i class="fas fa-clock"></i>
+            <span>Пн–Пт: 9:00 – 20:00, Сб: 10:00 – 17:00, Вс: по записи</span>
+          </div>
+        </div>
+        <p style="margin-top: 24px; font-style: italic; color: #346792;">
+          <i class="fas fa-hard-hat"></i> Выезд специалиста на объект — бесплатно.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Подвал -->
+  <div class="footer">
+    © 2026 СИГМА ГРУПП. Строительство и риэлторские услуги. Все права защищены. 
+    <span style="display: inline-block; margin-left: 16px;"><i class="fas fa-shield-alt"></i> лицензия № СТ-77-0182</span>
+  </div>
+</div>
+
+<!-- Скрипт для переключения вкладок -->
+<script>
+  (function() {
+    // Получаем все кнопки вкладок и все панели
+    const tabButtons = document.querySelectorAll('.tab-btn');
+    const panes = document.querySelectorAll('.tab-pane');
+
+    // Функция переключения активного класса
+    function switchTab(tabId) {
+      // Убираем active у всех панелей и кнопок
+      panes.forEach(pane => pane.classList.remove('active'));
+      tabButtons.forEach(btn => btn.classList.remove('active'));
+
+      // Активируем нужную панель
+      const targetPane = document.getElementById(tabId);
+      if (targetPane) targetPane.classList.add('active');
+
+      // Находим кнопку, у которой data-tab равен tabId, и делаем активной
+      const activeButton = Array.from(tabButtons).find(btn => btn.dataset.tab === tabId);
+      if (activeButton) activeButton.classList.add('active');
+    }
+
+    // Вешаем обработчики на кнопки
+    tabButtons.forEach(btn => {
+      btn.addEventListener('click', function(e) {
+        const tabId = this.dataset.tab;
+        if (tabId) {
+          switchTab(tabId);
+        }
+      });
+    });
+
+    // Дополнительно: если в URL есть хэш, можно активировать вкладку (опционально)
+    // но не обязательно
+    if (window.location.hash) {
+      const hash = window.location.hash.substring(1); // убираем #
+      const validIds = ['tab1', 'tab2', 'tab3'];
+      if (validIds.includes(hash)) {
+        switchTab(hash);
+      }
+    }
+  })();
+</script>
+
+<!-- небольшая доработка: активная вкладка при загрузке уже 'tab1', но скрипт поддерживает переключение -->
+</body>
+</html>
